@@ -16,7 +16,10 @@ const {
   setCompilerExpectedLines,
 } = require('./metadata');
 const {normalizeDiagnostics} = require('./diagnostics');
-const {validateInlineHighlights} = require('./inline-highlights');
+const {
+  validateInlineHighlights,
+  validateLineHighlights,
+} = require('./inline-highlights');
 const {parseMarkdownFile} = require('./markdown');
 const {runReactCompiler} = require('./react-compiler');
 
@@ -44,10 +47,10 @@ module.exports = {
         const {blocks} = parseMarkdownFile(sourceCode.text, filename);
         // For each supported code block, run the compiler and reconcile metadata.
         for (const block of blocks) {
-          for (const message of validateInlineHighlights(
-            block.meta,
-            block.code
-          )) {
+          for (const message of [
+            ...validateLineHighlights(block.meta, block.code),
+            ...validateInlineHighlights(block.meta, block.code),
+          ]) {
             context.report({
               node,
               loc: block.position,

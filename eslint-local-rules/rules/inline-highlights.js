@@ -63,4 +63,34 @@ function validateInlineHighlights(meta, code) {
   return errors;
 }
 
-module.exports = {validateInlineHighlights};
+// Matches the line ranges read by getHighlightLines() in
+// src/components/MDX/CodeBlock/CodeBlock.tsx, e.g. `{1-3,7}`.
+const LINE_HIGHLIGHT_REGEX = /{([\d,-]+)}/;
+
+function validateLineHighlights(meta, code) {
+  const match = LINE_HIGHLIGHT_REGEX.exec(meta);
+  if (!match) {
+    return [];
+  }
+
+  const lineCount = code.split('\n').length;
+  const errors = [];
+
+  for (const range of match[1].split(',')) {
+    for (const bound of range.split('-')) {
+      if (bound === '') {
+        continue;
+      }
+      const lineNo = Number(bound);
+      if (lineNo < 1 || lineNo > lineCount) {
+        errors.push(
+          `Highlighted line ${lineNo} is outside this code block, which has ${lineCount} lines`
+        );
+      }
+    }
+  }
+
+  return errors;
+}
+
+module.exports = {validateInlineHighlights, validateLineHighlights};

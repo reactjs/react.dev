@@ -309,13 +309,13 @@ function useIconStyle(icon) {
 
 If you were to mutate the Hook's arguments, the custom hook's memoization will become incorrect,  so it's important to avoid doing that.
 
-```js {4}
+```js {2}
 style = useIconStyle(icon);         // `style` is memoized based on `icon`
 icon.enabled = false;               // Bad: 🔴 never mutate hook arguments directly
 style = useIconStyle(icon);         // previously memoized result is returned
 ```
 
-```js {4}
+```js {2}
 style = useIconStyle(icon);         // `style` is memoized based on `icon`
 icon = { ...icon, enabled: false }; // Good: ✅ make a copy instead
 style = useIconStyle(icon);         // new value of `style` is calculated

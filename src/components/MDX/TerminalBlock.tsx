@@ -69,9 +69,13 @@ function TerminalBlock({level = 'info', children}: TerminalBlockProps) {
           <div>
             <button
               className="w-full text-start text-primary-dark dark:text-primary-dark "
-              onClick={() => {
-                window.navigator.clipboard.writeText(message ?? '');
-                setCopied(true);
+              onClick={async () => {
+                try {
+                  await window.navigator.clipboard.writeText(message ?? '');
+                  setCopied(true);
+                } catch {
+                  // Ignore clipboard errors (e.g. permission denied).
+                }
               }}>
               <IconCopy className="inline-flex me-2 self-center" />{' '}
               {copied ? 'Copied' : 'Copy'}

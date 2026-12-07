@@ -69,7 +69,7 @@ export function useTocHighlight() {
     }
 
     document.addEventListener('scroll', throttledUpdateActiveLink);
-    document.addEventListener('resize', throttledUpdateActiveLink);
+    window.addEventListener('resize', throttledUpdateActiveLink);
 
     updateActiveLink();
 
@@ -79,7 +79,7 @@ export function useTocHighlight() {
         timeoutRef.current = null;
       }
       document.removeEventListener('scroll', throttledUpdateActiveLink);
-      document.removeEventListener('resize', throttledUpdateActiveLink);
+      window.removeEventListener('resize', throttledUpdateActiveLink);
     };
   }, []);
 

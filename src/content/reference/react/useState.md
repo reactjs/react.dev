@@ -312,7 +312,7 @@ React puts your updater functions in a [queue.](/learn/queueing-a-series-of-stat
 
 There are no other queued updates, so React will store `45` as the current state in the end.
 
-By convention, it's common to name the pending state argument for the first letter of the state variable name, like `a` for `age`. However, you may also call it like `prevAge` or something else that you find clearer.
+By convention, it's common to name the pending state argument after the first letter of the state variable name, like `a` for `age`. However, you may also call it like `prevAge` or something else that you find clearer.
 
 React may [call your updaters twice](#my-initializer-or-updater-function-runs-twice) in development to verify that they are [pure.](/learn/keeping-components-pure)
 
@@ -912,7 +912,7 @@ React may [call your initializers twice](#my-initializer-or-updater-function-run
 
 #### Passing the initializer function {/*passing-the-initializer-function*/}
 
-This example passes the initializer function, so the `createInitialTodos` function only runs during initialization. It does not run when component re-renders, such as when you type into the input.
+This example passes the initializer function, so the `createInitialTodos` function only runs during initialization. It does not run when the component re-renders, such as when you type into the input.
 
 <Sandpack>
 

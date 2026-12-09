@@ -28,7 +28,7 @@ const signal = cacheSignal();
 
 Call `cacheSignal` to get an `AbortSignal`.
 
-```js {3,7}
+```js {3}
 import {cacheSignal} from 'react';
 async function Component() {
   await fetch(url, { signal: cacheSignal() });

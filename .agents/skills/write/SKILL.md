@@ -64,7 +64,7 @@ Use a Task agent (subagent_type: `general-purpose`) to invoke `/react-expert <to
 ```
 Invoke the /react-expert skill for <TOPIC>. Follow the skill's full workflow:
 setup the React repo, dispatch all 6 research agents in parallel, synthesize
-results, and save to .claude/research/<topic>.md. Return the full research document.
+results, and save to .cache/research/<topic>.md. Return the full research document.
 ```
 
 #### Agent 2: Existing Docs Audit

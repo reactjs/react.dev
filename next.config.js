@@ -30,7 +30,7 @@ const nextConfig = {
         // Serve markdown when Accept header prefers text/markdown
         // Useful for LLM agents - https://www.skeptrune.com/posts/use-the-accept-header-to-serve-markdown-instead-of-html-to-llms/
         {
-          source: '/:path((?!llms\\.txt|api/md).*)',
+          source: '/:path((?!llms\\.txt|api/md).+)',
           has: [
             {
               type: 'header',

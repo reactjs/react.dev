@@ -27,18 +27,29 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     ? pathSegments.join('/')
     : pathSegments;
 
-  // Block /index.md URLs - use /foo.md instead of /foo/index.md
-  if (filePath.endsWith('/index') || filePath === 'index') {
+  // Reject path traversal segments and /index.md URLs (use /foo.md instead)
+  const segments = filePath.split(/[/\\]/);
+  const nonEmptySegments = segments.filter((segment) => segment !== '');
+  if (
+    nonEmptySegments.length === 0 ||
+    segments.some((segment) => segment === '.' || segment === '..') ||
+    nonEmptySegments[nonEmptySegments.length - 1] === 'index'
+  ) {
     return res.status(404).send('Not found');
   }
 
+  const contentDir = path.resolve(process.cwd(), 'src/content');
+
   // Try exact path first, then with /index
   const candidates = [
-    path.join(process.cwd(), 'src/content', filePath + '.md'),
-    path.join(process.cwd(), 'src/content', filePath, 'index.md'),
+    path.resolve(contentDir, filePath + '.md'),
+    path.resolve(contentDir, filePath, 'index.md'),
   ];
 
   for (const fullPath of candidates) {
+    if (!fullPath.startsWith(contentDir + path.sep)) {
+      continue;
+    }
     try {
       const content = fs.readFileSync(fullPath, 'utf8');
       res.setHeader('Content-Type', 'text/plain; charset=utf-8');

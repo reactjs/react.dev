@@ -10,7 +10,7 @@ description: Use when researching React APIs or concepts for documentation. Use 
 This skill produces exhaustive documentation research on any React API or concept by searching authoritative sources (tests, source code, PRs, issues) rather than relying on LLM training knowledge.
 
 <CRITICAL>
-**Skepticism Mandate:** You must be skeptical of your own knowledge. Claude is often trained on outdated or incorrect React patterns. Treat source material as the sole authority. If findings contradict your prior understanding, explicitly flag this discrepancy.
+**Skepticism Mandate:** You must be skeptical of your own knowledge. Your training data may contain outdated or incorrect React patterns. Treat source material as the sole authority. If findings contradict your prior understanding, explicitly flag this discrepancy.
 
 **Red Flags - STOP if you catch yourself thinking:**
 - "I know this API does X" → Find source evidence first
@@ -48,16 +48,17 @@ First, ensure the React repo is available locally:
 
 ```bash
 # Check if React repo exists, clone or update
-if [ -d ".claude/react" ]; then
-  cd .claude/react && git pull origin main
+mkdir -p .cache/research
+if [ -d ".cache/react" ]; then
+  git -C .cache/react pull origin main
 else
-  git clone --depth=100 https://github.com/react/react.git .claude/react
+  git clone --depth=100 https://github.com/react/react.git .cache/react
 fi
 ```
 
 Get the current commit hash for the research document:
 ```bash
-cd .claude/react && git rev-parse --short HEAD
+git -C .cache/react rev-parse --short HEAD
 ```
 
 ### Step 2: Dispatch 6 Parallel Research Agents
@@ -68,12 +69,12 @@ Spawn these agents IN PARALLEL using the Task tool. Each agent receives the skep
 
 | Agent | subagent_type | Focus | Instructions |
 |-------|---------------|-------|--------------|
-| test-explorer | Explore | Test files for usage patterns | Search `.claude/react/packages/*/src/__tests__/` for test files mentioning the topic. Extract actual usage examples WITH file paths and line numbers. |
-| source-explorer | Explore | Warnings/errors in source | Search `.claude/react/packages/*/src/` for console.error, console.warn, and error messages mentioning the topic. Document trigger conditions. |
-| git-historian | Explore | Commit messages | Run `git log --all --grep="<topic>" --oneline -50` in `.claude/react`. Read full commit messages for context. |
+| test-explorer | Explore | Test files for usage patterns | Search `.cache/react/packages/*/src/__tests__/` for test files mentioning the topic. Extract actual usage examples WITH file paths and line numbers. |
+| source-explorer | Explore | Warnings/errors in source | Search `.cache/react/packages/*/src/` for console.error, console.warn, and error messages mentioning the topic. Document trigger conditions. |
+| git-historian | Explore | Commit messages | Run `git log --all --grep="<topic>" --oneline -50` in `.cache/react`. Read full commit messages for context. |
 | pr-researcher | Explore | PRs introducing/modifying API | Run `gh pr list -R react/react --search "<topic>" --state all --limit 20`. Read key PR descriptions and comments. |
 | issue-hunter | Explore | Issues showing confusion | Search issues in both `react/react` and `reactjs/react.dev` repos. Look for common questions and misunderstandings. |
-| types-inspector | Explore | Flow + TypeScript signatures | Find Flow types in `.claude/react/packages/*/src/*.js` (look for `@flow` annotations). Find TS types in `.claude/react/packages/*/index.d.ts`. Note discrepancies. |
+| types-inspector | Explore | Flow + TypeScript signatures | Find Flow types in `.cache/react/packages/*/src/*.js` (look for `@flow` annotations). Find TS types in `.cache/react/packages/*/index.d.ts`. Note discrepancies. |
 
 ### Step 3: Agent Prompts
 
@@ -85,7 +86,7 @@ You are researching React's <TOPIC>.
 
 CRITICAL: Do NOT rely on your prior knowledge about this API. Your training may contain outdated or incorrect patterns. Only report what you find in the source files.
 
-Your task: Find test files in .claude/react that demonstrate <TOPIC> usage.
+Your task: Find test files in .cache/react that demonstrate <TOPIC> usage.
 
 1. Search for test files: Glob for `**/__tests__/**/*<topic>*` and `**/__tests__/**/*.js` then grep for <topic>
 2. For each relevant test file, extract:
@@ -112,7 +113,7 @@ CRITICAL: Do NOT rely on your prior knowledge about this API. Only report what y
 
 Your task: Find warnings, errors, and implementation details for <TOPIC>.
 
-1. Search .claude/react/packages/*/src/ for:
+1. Search .cache/react/packages/*/src/ for:
    - console.error mentions of <topic>
    - console.warn mentions of <topic>
    - Error messages mentioning <topic>
@@ -140,7 +141,7 @@ CRITICAL: Do NOT rely on your prior knowledge. Only report what you find in git 
 
 Your task: Find commit messages that explain <TOPIC> design decisions.
 
-1. Run: cd .claude/react && git log --all --grep="<topic>" --oneline -50
+1. Run: git -C .cache/react log --all --grep="<topic>" --oneline -50
 2. For significant commits, read full message: git show <hash> --stat
 3. Look for:
    - Initial introduction of the API
@@ -213,8 +214,8 @@ CRITICAL: Do NOT rely on your prior knowledge. Only report what you find in type
 
 Your task: Find and compare Flow and TypeScript type signatures for <TOPIC>.
 
-1. Flow types (source of truth): Search .claude/react/packages/*/src/*.js for @flow annotations related to <topic>
-2. TypeScript types: Search .claude/react/packages/*/index.d.ts and @types/react
+1. Flow types (source of truth): Search .cache/react/packages/*/src/*.js for @flow annotations related to <topic>
+2. TypeScript types: Search .cache/react/packages/*/index.d.ts and @types/react
 3. Compare and note any discrepancies
 
 Format your output as:
@@ -242,7 +243,7 @@ After all agents complete, combine their findings into a single research documen
 
 ### Step 5: Save Output
 
-Write the final document to `.claude/research/<topic>.md`
+Write the final document to `.cache/research/<topic>.md`
 
 Replace spaces in topic with hyphens (e.g., "suspense boundaries" → "suspense-boundaries.md")
 
@@ -326,7 +327,7 @@ Replace spaces in topic with hyphens (e.g., "suspense boundaries" → "suspense-
 
 Before finalizing the research document:
 
-- [ ] React repo is at `.claude/react` with known commit hash
+- [ ] React repo is at `.cache/react` with known commit hash
 - [ ] All 6 agents were spawned in parallel
 - [ ] Every code example has a source file reference
 - [ ] Warnings/errors table has source locations

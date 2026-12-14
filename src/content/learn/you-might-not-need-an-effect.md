@@ -258,6 +258,24 @@ function List({ items }) {
 
 Now there is no need to "adjust" the state at all. If the item with the selected ID is in the list, it remains selected. If it's not, the `selection` calculated during rendering will be `null` because no matching item was found. This behavior is different, but arguably better because most changes to `items` preserve the selection.
 
+Keep in mind that `selectedId` keeps its value even after the selected item leaves the list. If an item with the same ID comes back later (for example, after the user clears a filter), it will be selected again. If that's not what you want, clear the selection in the event handler that makes the item leave the list, such as when the user deletes an item or changes a filter. For example, if the parent component passes an `onDelete` callback to `List`:
+
+```js {8-10}
+function List({ items, onDelete }) {
+  const [isReverse, setIsReverse] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
+  const selection = items.find(item => item.id === selectedId) ?? null;
+
+  function handleDelete(id) {
+    onDelete(id);
+    if (id === selectedId) {
+      setSelectedId(null);
+    }
+  }
+  // ...
+}
+```
+
 ### Sharing logic between event handlers {/*sharing-logic-between-event-handlers*/}
 
 Let's say you have a product page with two buttons (Buy and Checkout) that both let you buy that product. You want to show a notification whenever the user puts the product in the cart. Calling `showNotification()` in both buttons' click handlers feels repetitive so you might be tempted to place this logic in an Effect:

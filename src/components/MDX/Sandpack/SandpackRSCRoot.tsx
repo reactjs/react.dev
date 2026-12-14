@@ -101,7 +101,7 @@ function SandpackRSCRoot(props: SandpackProps) {
         }}
         options={{
           autorun,
-          initMode: 'user-visible',
+          initMode: 'lazy',
           initModeObserverOptions: {rootMargin: '1400px 0px'},
           bundlerURL: 'https://786946de.sandpack-bundler-4bw.pages.dev',
           logLevel: SandpackLogLevel.None,

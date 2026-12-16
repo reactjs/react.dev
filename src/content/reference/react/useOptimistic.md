@@ -210,7 +210,7 @@ This example sets optimistic state inside a `<form>` `submitAction` prop:
 <Sandpack>
 
 ```js src/App.js
-import { useState, startTransition } from 'react';
+import { useState } from 'react';
 import EditName from './EditName';
 
 export default function App() {

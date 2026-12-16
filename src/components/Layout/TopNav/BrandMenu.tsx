@@ -44,6 +44,14 @@ function DownloadMenuItem({
   );
 }
 
+async function copyToClipboard(text: string) {
+  try {
+    await navigator.clipboard?.writeText(text);
+  } catch {
+    // Clipboard writes may be rejected when permissions are denied or unavailable.
+  }
+}
+
 export default function BrandMenu({children}: {children: React.ReactNode}) {
   return (
     <ContextMenu.Root>
@@ -76,8 +84,8 @@ export default function BrandMenu({children}: {children: React.ReactNode}) {
             <span>Wordmark SVG</span>
           </DownloadMenuItem>
           <MenuItem
-            onSelect={async () => {
-              await navigator.clipboard.writeText('#58C4DC');
+            onSelect={() => {
+              copyToClipboard('#58C4DC');
             }}>
             <span className="w-8">
               <IconCopy />
@@ -104,8 +112,8 @@ export default function BrandMenu({children}: {children: React.ReactNode}) {
             <span>Wordmark SVG</span>
           </DownloadMenuItem>
           <MenuItem
-            onSelect={async () => {
-              await navigator.clipboard.writeText('#087EA4');
+            onSelect={() => {
+              copyToClipboard('#087EA4');
             }}>
             <span className="w-8">
               <IconCopy />
@@ -127,7 +135,7 @@ export default function BrandMenu({children}: {children: React.ReactNode}) {
               </span>
               <span>Turn off</span>
             </MenuItem>
-            <DownloadMenuItem fileName="react_uwu_png" href="/images/uwu.png">
+            <DownloadMenuItem fileName="react_uwu.png" href="/images/uwu.png">
               <span className="w-8">
                 <IconDownload />
               </span>

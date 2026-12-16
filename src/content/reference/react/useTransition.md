@@ -467,7 +467,7 @@ A common solution to this problem is to prevent the user from making changes whi
 ```
 
 ```js src/App.js
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { updateQuantity } from "./api";
 import Item from "./Item";
 import Total from "./Total";

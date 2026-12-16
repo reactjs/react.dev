@@ -216,7 +216,6 @@ Here, we have a form where users can request a username. We can use `useFormStat
 <Sandpack>
 
 ```js src/UsernameForm.js active
-import {useState, useMemo, useRef} from 'react';
 import {useFormStatus} from 'react-dom';
 
 export default function UsernameForm() {

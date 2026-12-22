@@ -41,11 +41,36 @@ export default function MyApp({Component, pageProps}: AppProps) {
       // However, we *also* don't want Safari grey screen during the back swipe gesture.
       // Seems like it doesn't hurt to enable auto restore *and* Next.js logic at the same time.
       history.scrollRestoration = 'auto';
-    } else {
-      // For other browsers, let Next.js set scrollRestoration to 'manual'.
-      // It seems to work better for Chrome and Firefox which don't animate the back swipe.
+      return;
     }
-  }, []);
+
+    // Native fragment links bypass the Next.js router. Enable restoration
+    // before the browser creates the fragment's history entry.
+    function handleClick(event: MouseEvent) {
+      if (
+        !event.defaultPrevented &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        !event.altKey &&
+        event.target instanceof Element &&
+        event.target.closest('a[href^="#"]:not([target]):not([download])')
+      ) {
+        history.scrollRestoration = 'auto';
+      }
+    }
+
+    function handleRouteChange() {
+      history.scrollRestoration = 'manual';
+    }
+
+    document.addEventListener('click', handleClick);
+    router.events.on('routeChangeStart', handleRouteChange);
+    return () => {
+      document.removeEventListener('click', handleClick);
+      router.events.off('routeChangeStart', handleRouteChange);
+    };
+  }, [router.events]);
 
   useEffect(() => {
     const handleRouteChange = (url: string) => {

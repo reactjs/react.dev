@@ -1814,7 +1814,17 @@ As a last resort (if these methods didn't help), wrap its creation with [`useMem
 If your Effect runs in an infinite cycle, these two things must be true:
 
 - Your Effect is updating some state.
-- That state leads to a re-render, which causes the Effect's dependencies to change.
+- That state leads to a re-render, which causes the Effect to run again. This happens if the Effect's dependencies change, or if the Effect has no dependency array.
+
+For example, this Effect has no dependency array, so it runs after every commit. Each time it runs, it updates the state, which causes another commit:
+
+```js {4-5}
+const [count, setCount] = useState(0);
+
+useEffect(() => {
+  setCount(count + 1); // 🔴 Updates the state after every commit...
+}); // ...because there is no dependency array
+```
 
 Before you start fixing the problem, ask yourself whether your Effect is connecting to some external system (like DOM, network, a third-party widget, and so on). Why does your Effect need to set state? Does it synchronize with that external system? Or are you trying to manage your application's data flow with it?
 
@@ -1822,7 +1832,7 @@ If there is no external system, consider whether [removing the Effect altogether
 
 If you're genuinely synchronizing with some external system, think about why and under what conditions your Effect should update the state. Has something changed that affects your component's visual output? If you need to keep track of some data that isn't used by rendering, a [ref](/reference/react/useRef#referencing-a-value-with-a-ref) (which doesn't trigger re-renders) might be more appropriate. Verify your Effect doesn't update the state (and trigger re-renders) more than needed.
 
-Finally, if your Effect is updating the state at the right time, but there is still a loop, it's because that state update leads to one of the Effect's dependencies changing. [Read how to debug dependency changes.](/reference/react/useEffect#my-effect-runs-after-every-re-render)
+Finally, if your Effect is updating the state at the right time, but there is still a loop, check that you've specified the dependency array. If you have, it's because that state update leads to one of the Effect's dependencies changing. [Read how to debug dependency changes.](/reference/react/useEffect#my-effect-runs-after-every-re-render)
 
 ---
 

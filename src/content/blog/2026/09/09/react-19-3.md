@@ -1901,6 +1901,21 @@ export async function Layout({ children }) {
 This is especially useful for Contexts that solely exist to allow Server Components to share some data with the rest of the client tree.
 
 
+## Migrating to React 19.3 {/*migrating-to-react-19-3*/}
+
+The [React 19.3 migration recipe](https://app.codemod.com/registry/react-19-3-migration-recipe) applies the available codemods to your project:
+
+```bash
+npx codemod react-19-3-migration-recipe --target ./src
+```
+
+To run a codemod on its own, use `npx codemod <codemod-name> --target ./src`. The recipe includes:
+
+- [`react-19-3-unprefix-stable-apis`](https://app.codemod.com/registry/react-19-3-unprefix-stable-apis) — rename experimental and unstable API names to their stable names.
+- [`react-19-remove-context-provider`](https://app.codemod.com/registry/react-19-remove-context-provider) — replace `Context.Provider` with `Context`.
+- [`react-19-3-use-browser`](https://app.codemod.com/registry/react-19-3-use-browser) — replace mounted-state checks for browser-only components with `use(browser())`.
+- [`react-19-3-fragment-ref-wrappers`](https://app.codemod.com/registry/react-19-3-fragment-ref-wrappers) — replace `display: contents` wrappers that only hold a ref with Fragment refs.
+
 ---
 
 ## Changelog {/*changelog*/}

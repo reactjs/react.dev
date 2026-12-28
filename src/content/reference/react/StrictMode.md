@@ -1239,7 +1239,7 @@ Now on initial mount in StrictMode, the ref callbacks are all setup, cleaned up,
 
 **This is expected.** Strict Mode confirms that the ref callbacks are cleaned up correctly, so the size never grows above the expected amount. After the fix, there are no memory leaks, and all the features work as expected.
 
-Without Strict Mode, it was easy to miss the bug until you clicked around to app to notice broken features. Strict Mode made the bugs appear right away, before you push them to production.
+Without Strict Mode, it was easy to miss the bug until you clicked around the app to notice broken features. Strict Mode made the bugs appear right away, before you push them to production.
 
 ---
 ### Fixing deprecation warnings enabled by Strict Mode {/*fixing-deprecation-warnings-enabled-by-strict-mode*/}

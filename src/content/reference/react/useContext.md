@@ -1337,7 +1337,7 @@ function MyApp() {
 }
 ```
 
-As a result of this change, even if `MyApp` needs to re-render, the components calling `useContext(AuthContext)` won't need to re-render unless `currentUser` has changed.
+As a result of this change, re-rendering `MyApp` no longer creates a new context value. By default, React still re-renders `Page` and its children when `MyApp` re-renders. If `Page` skips re-rendering—for example, because it is wrapped in [`memo`](/reference/react/memo), or because [React Compiler](/learn/react-compiler) is enabled—then even when `MyApp` re-renders, the components calling `useContext(AuthContext)` won't need to re-render unless `currentUser` has changed.
 
 Read more about [`useMemo`](/reference/react/useMemo#skipping-re-rendering-of-components) and [`useCallback`.](/reference/react/useCallback#skipping-re-rendering-of-components)
 

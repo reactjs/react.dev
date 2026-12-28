@@ -39,7 +39,7 @@ console.log(isValidElement({ age: 42 })); // false
 
 #### Parameters {/*parameters*/}
 
-* `value`: The `value` you want to check. It can be any a value of any type.
+* `value`: The `value` you want to check. It can be a value of any type.
 
 #### Returns {/*returns*/}
 

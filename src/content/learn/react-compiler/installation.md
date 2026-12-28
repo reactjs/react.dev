@@ -135,7 +135,7 @@ Install `vite-plugin-babel`, and add the compiler's Babel plugin to it:
 npm install vite-plugin-babel
 </TerminalBlock>
 
-```js {3-4,16}
+```js {3-4,14,17}
 // vite.config.js
 import { defineConfig } from "vite";
 import babel from "vite-plugin-babel";
@@ -149,6 +149,7 @@ export default defineConfig({
     babel({
       filter: /\.[jt]sx?$/,
       babelConfig: {
+        sourceMaps: true,
         presets: ["@babel/preset-typescript"], // if you use TypeScript
         plugins: [
           ["babel-plugin-react-compiler", ReactCompilerConfig],

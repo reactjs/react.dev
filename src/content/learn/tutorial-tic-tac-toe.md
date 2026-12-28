@@ -1356,6 +1356,8 @@ const nextSquares = ['X', null, null, null, null, null, null, null, null];
 
 The result is the same but by not mutating (changing the underlying data) directly, you gain several benefits.
 
+When you store an array in state, avoid changing the existing array and passing it back to the state setter. React compares the new state with the current state using `Object.is`. If both values are the same array, React may skip re-rendering the component, so the change may not appear on the screen. Instead, create a new array with the changes and pass that new array to the state setter.
+
 Immutability makes complex features much easier to implement. Later in this tutorial, you will implement a "time travel" feature that lets you review the game's history and "jump back" to past moves. This functionality isn't specific to games--an ability to undo and redo certain actions is a common requirement for apps. Avoiding direct data mutation lets you keep previous versions of the data intact, and reuse them later.
 
 There is also another benefit of immutability. By default, all child components re-render automatically when the state of a parent component changes. This includes even the child components that weren't affected by the change. Although re-rendering is not by itself noticeable to the user (you shouldn't actively try to avoid it!), you might want to skip re-rendering a part of the tree that clearly wasn't affected by it for performance reasons. Immutability makes it very cheap for components to compare whether their data has changed or not. You can learn more about how React chooses when to re-render a component in [the `memo` API reference](/reference/react/memo).

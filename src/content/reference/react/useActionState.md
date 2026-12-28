@@ -473,7 +473,7 @@ export default function Checkout() {
 
   function handleRemove() {
     startTransition(() => {
-      setOptimisticCount(c => c - 1);
+      setOptimisticCount(c => Math.max(0, c - 1));
       dispatchAction({ type: 'REMOVE' });
     });
   }

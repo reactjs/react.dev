@@ -57,6 +57,15 @@ function useDocSearchKeyboardEvents({
 }) {
   useEffect(() => {
     function onKeyDown(event: any) {
+      // Keyboard layouts for non-Latin scripts report their own character for
+      // the K key, e.g. "л" for Russian, so use the physical key for these.
+      // With Alt the key types text, so there is no fallback.
+      const isNonLatin =
+        event.key?.length === 1 && event.key.charCodeAt(0) > 127;
+      const isK =
+        event.key === 'k' ||
+        (isNonLatin && !event.altKey && event.code === 'KeyK');
+
       function open() {
         // We check that no other DocSearch modal is showing before opening
         // another one.
@@ -66,7 +75,7 @@ function useDocSearchKeyboardEvents({
       }
       if (
         (event.keyCode === 27 && isOpen) ||
-        (event.key === 'k' && (event.metaKey || event.ctrlKey)) ||
+        (isK && (event.metaKey || event.ctrlKey)) ||
         (!isEditingContent(event) && event.key === '/' && !isOpen)
       ) {
         event.preventDefault();

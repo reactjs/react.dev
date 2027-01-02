@@ -63,6 +63,8 @@ function Tooltip() {
 
 * If some of your dependencies are objects or functions defined inside the component, there is a risk that they will **cause the Effect to re-run more often than needed.** To fix this, remove unnecessary [object](/reference/react/useEffect#removing-unnecessary-object-dependencies) and [function](/reference/react/useEffect#removing-unnecessary-function-dependencies) dependencies. You can also [extract state updates](/reference/react/useEffect#updating-state-based-on-previous-state-from-an-effect) and [non-reactive logic](/reference/react/useEffect#reading-the-latest-props-and-state-from-an-effect) outside of your Effect.
 
+* Like [`useEffect`](/reference/react/useEffect#caveats), `useLayoutEffect` currently **runs in child components before their parent components.** The cleanup order is also the same as for `useEffect`: children before the parent when an update re-runs the Effects, and the parent before the children when they are removed together.
+
 * Effects **only run on the client.** They don't run during server rendering.
 
 * The code inside `useLayoutEffect` and all state updates scheduled from it **block the browser from repainting the screen.** When used excessively, this makes your app slow. When possible, prefer [`useEffect`.](/reference/react/useEffect)

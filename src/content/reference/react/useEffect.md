@@ -68,6 +68,8 @@ function ChatRoom({ roomId }) {
 
 * Even if your Effect was caused by an interaction (like a click), **React may allow the browser to repaint the screen before processing the state updates inside your Effect.** Usually, this works as expected. However, if you must block the browser from repainting the screen, you need to replace `useEffect` with [`useLayoutEffect`.](/reference/react/useLayoutEffect)
 
+* When a parent and its child components mount or update together, React currently **runs the child components' Effects before the parent component's Effects.** The same is true for [layout Effects](/reference/react/useLayoutEffect): for each commit, React runs the layout Effects before the Effects declared with `useEffect`. If an update re-runs these Effects, React first runs their previous cleanup functions, starting with the child components. When a parent and its child components are removed together, React runs the parent component's cleanup functions before those of its child components.
+
 * Effects **only run on the client.** They don't run during server rendering.
 
 ---

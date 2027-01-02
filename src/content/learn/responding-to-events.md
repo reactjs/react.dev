@@ -62,6 +62,12 @@ button { margin-right: 10px; }
 
 </Sandpack>
 
+<Note>
+
+Some frameworks, such as the Next.js App Router, use Server Components by default. Server Components run on the server and can't handle user input. If you copy an example with event handlers into such a framework, add [`'use client';`](/reference/rsc/use-client) to the very top of the file, above any imports. This lets these components respond to user input in the browser. You don't need to add this line in a client-only project, such as one built with Vite.
+
+</Note>
+
 You defined the `handleClick` function and then [passed it as a prop](/learn/passing-props-to-a-component) to `<button>`.  `handleClick` is an **event handler.** Event handler functions:
 
 * Are usually defined *inside* your components.

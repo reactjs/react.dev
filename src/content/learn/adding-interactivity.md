@@ -66,6 +66,12 @@ button { margin-right: 10px; }
 
 </Sandpack>
 
+<Note>
+
+Some frameworks, such as the Next.js App Router, use Server Components by default. Server Components run on the server and can't handle user input or use state. If you copy an example from this chapter that uses event handlers or state into such a framework, add [`'use client';`](/reference/rsc/use-client) to the very top of the file, above any imports. This lets these components respond to user input in the browser. You don't need to add this line in a client-only project, such as one built with Vite.
+
+</Note>
+
 <LearnMore path="/learn/responding-to-events">
 
 Read **[Responding to Events](/learn/responding-to-events)** to learn how to add event handlers.
